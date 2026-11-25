@@ -13,14 +13,11 @@ class SqlLiteSchoolClassRepository:
 
    #--------------------------------------------------------------------
    def list(self) -> list[SchoolClassModel]:
+      cursor = None
       try:
-         # cursor = self.connection.cursor()
-         import sqlite3
-
-         db_path = "mydatabase.db"  # Adjust the path as needed
-         local_conn=sqlite3.connect(db_path)
          query = "SELECT * FROM SchoolClasses"
-         cursor = local_conn.cursor()
+
+         cursor = self.connection.cursor()
          cursor.execute(query)  
          rows = cursor.fetchall()
          return [SchoolClassModel(**dict(zip([column[0] for column in cursor.description], row))) for row in rows]
@@ -28,7 +25,8 @@ class SqlLiteSchoolClassRepository:
          logger.error("Error occurred while listing classes: %s", e)
          raise e
       finally:
-         cursor.close()
+         if cursor:
+            cursor.close()
 
    #--------------------------------------------------------------------
    def get_by_id(self, class_id) -> SchoolClassModel | None:

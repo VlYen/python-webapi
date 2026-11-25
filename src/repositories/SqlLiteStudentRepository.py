@@ -14,13 +14,8 @@ class SqlLiteStudentRepository:
    #--------------------------------------------------------------------
    def list_students(self) -> list[StudentModel]:
       try:
-         # cursor = self.connection.cursor()
-         import sqlite3
-
-         db_path = "mydatabase.db"  # Adjust the path as needed
-         local_conn=sqlite3.connect(db_path)
+         cursor = self.connection.cursor()
          query = "SELECT * FROM Students"
-         cursor = local_conn.cursor()
          cursor.execute(query)  
          rows = cursor.fetchall()
          return [StudentModel(**dict(zip([column[0] for column in cursor.description], row))) for row in rows]

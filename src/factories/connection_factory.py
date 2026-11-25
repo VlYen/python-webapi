@@ -17,7 +17,8 @@ class ConnectionFactory:
             import sqlite3
             db_path = os.getenv('SQLITE_DB_PATH', 'database.db')
             logger.info(f"Connecting to SQLite database at {db_path}")
-            return sqlite3.connect(db_path)
+            # FastAPI may create the connection and use it on different threads (sync deps vs async endpoints)
+            return sqlite3.connect(db_path, check_same_thread=False)
         else:
             import pyodbc
             logger.info("Connecting to SQL Server database")
