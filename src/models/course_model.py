@@ -1,18 +1,18 @@
 from pydantic import AliasChoices, BaseModel, Field
 from typing import Optional
 
-class SchoolClassModel(BaseModel):
+class CourseModel(BaseModel):
     Id: Optional[int] = Field(
         None,
         description="Primary key, auto-incremented",
         validation_alias=AliasChoices("ID", "Id", "id"),
         serialization_alias="id",
     )
-    ClassName: str = Field(
+    CourseName: str = Field(
         ...,
         max_length=50,
-        validation_alias=AliasChoices("ClassName", "className"),
-        serialization_alias="className",
+        validation_alias=AliasChoices("CourseName", "courseName"),
+        serialization_alias="courseName",
     )
     Description: Optional[str] = Field(
         None,

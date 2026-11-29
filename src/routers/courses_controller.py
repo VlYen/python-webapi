@@ -1,31 +1,31 @@
 import logging
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 
-from models.school_class_model import SchoolClassModel
+from models.course_model import CourseModel
 from routers.student_controller import get_student_service
-from services.school_class_service import SchoolClassService
+from services.courses_service import CoursesService
 from factories.repository_registry import get_repository_factory
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
 #--------------------------------------------------------------------
-def get_classes_service() -> SchoolClassService:
-    """Dependency function to provide a SchoolClassService instance."""
+def get_courses_service() -> CoursesService:
+    """Dependency function to provide a CoursesService instance."""
     factory = get_repository_factory()
     try:
-        return SchoolClassService(factory)
+        return CoursesService(factory)
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
 
 #--------------------------------------------------------------------
 @router.get("")
-async def get_available_classes(
+async def get_coursees(
     response: Response,
-    service: SchoolClassService = Depends(get_classes_service)
+    service: CoursesService = Depends(get_courses_service)
     ):
     try:
-        records : list[SchoolClassModel] = service.list_classes()
+        records : list[CourseModel] = service.list_courses()
 
         data = {
             # "app": os.getenv("APP_NAME", "N/A"),
@@ -38,7 +38,7 @@ async def get_available_classes(
         response.media_type = "application/json"
         return data
     except Exception as e:
-        logger.error(f"Error occurred while getting available classes: {str(e)}")
+        logger.error(f"Error occurred while getting available courses: {str(e)}")
         response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR  # Set the desired HTTP status code        
         return {"error": str(e)}          
     finally:
@@ -46,26 +46,26 @@ async def get_available_classes(
 
 #--------------------------------------------------------------------
 @router.get("/{id}")
-def get_school_class(
+def get_course(
         id: int, 
         response: Response,
-        service: SchoolClassService = Depends(get_classes_service)
+        service: CoursesService = Depends(get_courses_service)
     ):
     try:
-        school_class = service.get_class(id)
+        course = service.get_course(id)
         data : dict = {
             # "app": os.getenv("APP_NAME", "N/A"),
             # "version": os.getenv("VERSION", "N/A"),
             # "datetime_iso": datetime.now().isoformat(),
         }        
 
-        if school_class:
+        if course:
             response.status_code = status.HTTP_200_OK
-            data["class"] = school_class
+            data["course"] = course
             return data
         else:
             response.status_code = status.HTTP_404_NOT_FOUND
-            data["error"] = "Class not found"
+            data["error"] = "Course not found"
             return data
     except Exception as e:
         response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
@@ -75,12 +75,12 @@ def get_school_class(
 #--------------------------------------------------------------------
 @router.post("")
 def create(
-    school_class: SchoolClassModel, 
+    course: CourseModel, 
     response: Response,
-    service: SchoolClassService = Depends(get_classes_service)
+    service: CoursesService = Depends(get_courses_service)
     ):
     try:
-        class_id = service.create(school_class)
+        class_id = service.create(course)
         response.status_code = status.HTTP_201_CREATED
         return {"id": class_id}
     except Exception as e:
@@ -92,12 +92,12 @@ def create(
 #--------------------------------------------------------------------
 @router.post("/batch")
 def create_bulk(
-    school_classes: list[SchoolClassModel], 
+    courses: list[CourseModel], 
     response: Response,
-    service: SchoolClassService = Depends(get_classes_service)
+    service: CoursesService = Depends(get_courses_service)
     ):
     try:
-        class_ids = service.create_batch(school_classes)
+        class_ids = service.create_batch(courses)
         response.status_code = status.HTTP_201_CREATED
         return {"ids": class_ids}
     except Exception as e:
@@ -109,18 +109,18 @@ def create_bulk(
 #--------------------------------------------------------------------
 @router.put("")
 def update(
-    school_class: SchoolClassModel, 
+    course: CourseModel, 
     response: Response,
-    service: SchoolClassService = Depends(get_classes_service)
+    service: CoursesService = Depends(get_courses_service)
     ):
     try:
-        rows_updated = service.update(school_class)
+        rows_updated = service.update(course)
         if rows_updated > 0:
             response.status_code = status.HTTP_200_OK
-            return {"message": "Class updated successfully"}
+            return {"message": "Course updated successfully"}
         else:
             response.status_code = status.HTTP_404_NOT_FOUND
-            return {"error": "Class not found"}
+            return {"error": "Course not found"}
     except Exception as e:
         response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
         return {"error": str(e)}
@@ -128,20 +128,20 @@ def update(
         pass     
 
 #--------------------------------------------------------------------
-@router.delete("/{class_id}")
+@router.delete("/{course_id}")
 def delete(
-   class_id: int, 
+   course_id: int, 
    response: Response,
-   service: SchoolClassService = Depends(get_classes_service)
+   service: CoursesService = Depends(get_courses_service)
    ):
    try:
-      rows_deleted = service.delete(class_id)
+      rows_deleted = service.delete(course_id)
       if rows_deleted > 0:
          response.status_code = status.HTTP_200_OK
-         return {"message": "Class deleted successfully"}
+         return {"message": "Course deleted successfully"}
       else:
          response.status_code = status.HTTP_404_NOT_FOUND
-         return {"error": "Class not found"}
+         return {"error": "Course not found"}
    except Exception as e:
       response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
       return {"error": str(e)}

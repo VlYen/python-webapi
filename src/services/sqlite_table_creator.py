@@ -43,9 +43,9 @@ CREATE TABLE IF NOT EXISTS Students (
 """)
 
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS SchoolClasses (
+CREATE TABLE IF NOT EXISTS Courses (
     Id INTEGER PRIMARY KEY AUTOINCREMENT,
-    ClassName TEXT NOT NULL,
+    CourseName TEXT NOT NULL,
     Description TEXT,
     Instructor TEXT,
     StartDate TEXT,

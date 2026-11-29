@@ -1,26 +1,26 @@
 import logging
-from models.school_class_model import SchoolClassModel
+from models.course_model import CourseModel
 
 logger = logging.getLogger(__name__)
 
-class SqlLiteSchoolClassRepository:
+class SqlLiteCoursesRepository:
    def __init__(self, connection):
-      logger.info("Initializing SqlLiteSchoolClassRepository with provided connection.")
+      logger.info("Initializing SqlLiteCoursesRepository with provided connection.")
       if connection is None:
          logger.error("Connection cannot be None.")
          raise ValueError("Connection cannot be None.")
       self.connection = connection
 
    #--------------------------------------------------------------------
-   def get_all(self) -> list[SchoolClassModel]:
+   def get_all(self) -> list[CourseModel]:
       cursor = None
       try:
-         query = "SELECT * FROM SchoolClasses"
+         query = "SELECT * FROM Courses"
 
          cursor = self.connection.cursor()
          cursor.execute(query)  
          rows = cursor.fetchall()
-         return [SchoolClassModel(**dict(zip([column[0] for column in cursor.description], row))) for row in rows]
+         return [CourseModel(**dict(zip([column[0] for column in cursor.description], row))) for row in rows]
       except Exception as e:
          logger.error("Error occurred while listing classes: %s", e)
          raise e
@@ -29,16 +29,16 @@ class SqlLiteSchoolClassRepository:
             cursor.close()
 
    #--------------------------------------------------------------------
-   def get_by_id(self, class_id) -> SchoolClassModel | None:
+   def get_by_id(self, class_id) -> CourseModel | None:
       try:
          cursor = self.connection.cursor()
 
-         query = "SELECT * FROM SchoolClasses WHERE Id = ?"
+         query = "SELECT * FROM Courses WHERE Id = ?"
          cursor.execute(query, (class_id,))  # Adjust the query as needed
          row = cursor.fetchone()
          if row:
             # The ** is Python's dictionary unpacking operator.
-            return SchoolClassModel(**dict(zip([column[0] for column in cursor.description], row)))
+            return CourseModel(**dict(zip([column[0] for column in cursor.description], row)))
          else:
             return None
       except Exception as e:
@@ -49,12 +49,12 @@ class SqlLiteSchoolClassRepository:
                cursor.close()
 
    #--------------------------------------------------------------------
-   def create(self, school_class: SchoolClassModel) -> int:
+   def create(self, school_class: CourseModel) -> int:
       """
       Creates a new class and returns the new class's ID.
 
       :param school_class:
-         (SchoolClassModel): The class data to insert.
+         (CourseModel): The class data to insert.
 
       :return:
          int: The ID of the newly created class.
@@ -62,12 +62,12 @@ class SqlLiteSchoolClassRepository:
       try:
          cursor = self.connection.cursor()
          query = """
-            INSERT INTO SchoolClasses 
-            (ClassName, Description, Instructor, StartDate, EndDate, Capacity, IsActive) 
+            INSERT INTO Courses 
+            (CourseName, Description, Instructor, StartDate, EndDate, Capacity, IsActive) 
             VALUES (?, ?, ?, ?, ?, ?, ?)
          """
          cursor.execute(query,
-            (school_class.ClassName, school_class.Description, school_class.Instructor, 
+            (school_class.CourseName, school_class.Description, school_class.Instructor, 
                school_class.StartDate, school_class.EndDate, 
                school_class.Capacity, school_class.IsActive)
          )
@@ -82,12 +82,12 @@ class SqlLiteSchoolClassRepository:
                cursor.close()               
 
    #--------------------------------------------------------------------
-   def create_batch(self, school_classes: list[SchoolClassModel]) -> list[int]:
+   def create_batch(self, school_classes: list[CourseModel]) -> list[int]:
       """
       Creates multiple classes in a batch and returns their IDs.
 
       :param school_classes:
-         (list[SchoolClassModel]): The list of class data to insert.
+         (list[CourseModel]): The list of class data to insert.
 
       :return:
          list[int]: The IDs of the newly created classes.
@@ -95,14 +95,14 @@ class SqlLiteSchoolClassRepository:
       try:
          cursor = self.connection.cursor()
          query = """
-            INSERT INTO SchoolClasses 
-            (ClassName, Description, Instructor, StartDate, EndDate, Capacity, IsActive) 
+            INSERT INTO Courses 
+            (CourseName, Description, Instructor, StartDate, EndDate, Capacity, IsActive) 
             VALUES (?, ?, ?, ?, ?, ?, ?)
          """
          ids = []
          for school_class in school_classes:
             cursor.execute(query,
-               (school_class.ClassName, school_class.Description, school_class.Instructor, 
+               (school_class.CourseName, school_class.Description, school_class.Instructor, 
                   school_class.StartDate, school_class.EndDate, 
                   school_class.Capacity, school_class.IsActive)
             )
@@ -116,12 +116,12 @@ class SqlLiteSchoolClassRepository:
          if cursor:
                cursor.close()
    #--------------------------------------------------------------------
-   def update(self, school_class: SchoolClassModel) -> int:
+   def update(self, school_class: CourseModel) -> int:
       """
       Updates an existing class.
 
       :param school_class:
-         (SchoolClassModel): The class data to update.
+         (CourseModel): The class data to update.
 
       :return:
          int: The number of rows updated.
@@ -129,13 +129,13 @@ class SqlLiteSchoolClassRepository:
       try:
          cursor = self.connection.cursor()
          query = """
-            UPDATE SchoolClasses 
-            SET ClassName = ?, Description = ?, Instructor = ?, StartDate = ?, EndDate = ?, Capacity = ?, IsActive = ?
+            UPDATE Courses 
+            SET CourseName = ?, Description = ?, Instructor = ?, StartDate = ?, EndDate = ?, Capacity = ?, IsActive = ?
             WHERE Id = ?
          """ 
          cursor.execute(
                query,
-               (school_class.ClassName, school_class.Description, school_class.Instructor, school_class.StartDate, school_class.EndDate, school_class.Capacity, school_class.IsActive, school_class.Id)
+               (school_class.CourseName, school_class.Description, school_class.Instructor, school_class.StartDate, school_class.EndDate, school_class.Capacity, school_class.IsActive, school_class.Id)
          )
          self.connection.commit()
          return cursor.rowcount  # Returns the number of rows updated
@@ -160,7 +160,7 @@ class SqlLiteSchoolClassRepository:
       try:
          cursor = self.connection.cursor()
 
-         query = "DELETE FROM SchoolClasses WHERE Id = ?"
+         query = "DELETE FROM Courses WHERE Id = ?"
          cursor.execute(query, (id,))
          self.connection.commit()
          logger.info(f"Deleted class with ID {id}, rows affected: {cursor.rowcount}")

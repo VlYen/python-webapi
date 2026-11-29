@@ -2,9 +2,9 @@ from functools import lru_cache
 
 from factories.RepositoryFactory import RepositoryFactory
 from factories.connection_factory import ConnectionFactory
-from repositories.SqlLiteSchoolClassRepository import SqlLiteSchoolClassRepository
+from repositories.SqlLiteCoursesRepository import SqlLiteCoursesRepository
 from repositories.SqlLiteStudentRepository import SqlLiteStudentRepository
-from models.school_class_model import SchoolClassModel
+from models.course_model import CourseModel
 from models.student_model import StudentModel
 
 
@@ -13,8 +13,8 @@ def get_repository_factory() -> RepositoryFactory:
     """Provides a cached instance of RepositoryFactory with registered repositories."""
     factory = RepositoryFactory()
     factory.register(
-        SchoolClassModel,
-        lambda: SqlLiteSchoolClassRepository(ConnectionFactory.get_connection())
+        CourseModel,
+        lambda: SqlLiteCoursesRepository(ConnectionFactory.get_connection())
     )
     factory.register(
         StudentModel,

@@ -1,7 +1,7 @@
 [
     {
         "Id": 1,
-        "ClassName": "Introduction to Python",
+        "CourseName": "Introduction to Python",
         "Description": "Learn Python programming fundamentals, including variables, loops, functions, and data structures.",
         "Instructor": "John Smith",
         "StartDate": "2027-01-10",
@@ -12,7 +12,7 @@
     },
     {
         "Id": 2,
-        "ClassName": "Web Development Fundamentals",
+        "CourseName": "Web Development Fundamentals",
         "Description": "Introduction to HTML, CSS, JavaScript, and responsive web design.",
         "Instructor": "Sarah Johnson",
         "StartDate": "2027-02-01",
@@ -23,7 +23,7 @@
     },
     {
         "Id": 3,
-        "ClassName": "Database Design with SQL",
+        "CourseName": "Database Design with SQL",
         "Description": "Learn relational database concepts, SQL queries, joins, and database normalization.",
         "Instructor": "Michael Brown",
         "StartDate": "2027-01-15",
@@ -34,7 +34,7 @@
     },
     {
         "Id": 4,
-        "ClassName": "Cloud Computing with Azure",
+        "CourseName": "Cloud Computing with Azure",
         "Description": "Explore Microsoft Azure services, cloud architecture, and application deployment.",
         "Instructor": "Emily Davis",
         "StartDate": "2027-03-01",
@@ -45,7 +45,7 @@
     },
     {
         "Id": 5,
-        "ClassName": "Advanced JavaScript",
+        "CourseName": "Advanced JavaScript",
         "Description": "Master asynchronous programming, promises, APIs, and modern JavaScript features.",
         "Instructor": "David Wilson",
         "StartDate": "2027-02-10",
