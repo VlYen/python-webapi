@@ -91,6 +91,23 @@ def create(
         pass        
 
 #--------------------------------------------------------------------
+@router.post("/batch")
+def create(
+    students: list[StudentModel], 
+    response: Response,
+    service: StudentService = Depends(get_student_service)
+    ):
+    try:
+        student_ids = service.create_batch(students)
+        response.status_code = status.HTTP_201_CREATED
+        return {"ids": student_ids}
+    except Exception as e:
+        response.status_code = status.HTTP_500_INTERNAL_SERVER_ERROR
+        return {"error": str(e)}
+    finally:
+        pass    
+
+#--------------------------------------------------------------------
 @router.put("")
 def update(
     student: StudentModel, 

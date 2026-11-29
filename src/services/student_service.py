@@ -9,15 +9,19 @@ class StudentService:
       self.repo = factory.get_repository(StudentModel)
 
    def list_students(self) -> list[StudentModel]:
-      return self.repo.list_students()
+      return self.repo.get_all()
    
    def get_student(self, student_id: int) -> StudentModel | None:
       """Fetch a student by its ID."""
-      return self.repo.get_student_by_id(student_id)
+      return self.repo.get_by_id(student_id)
    
    def create(self, student: StudentModel) -> int:
       """Create a new student."""
       return self.repo.create(student)
+
+   def create_batch(self, students: list[StudentModel]) -> list[int]:
+      """Create multiple students in batch."""
+      return self.repo.create_batch(students)
    
    def update(self, student: StudentModel) -> int:
       """Update an existing student."""

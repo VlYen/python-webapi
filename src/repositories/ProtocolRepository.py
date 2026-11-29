@@ -7,7 +7,7 @@ class ProtocolRepository(Protocol[T]):
     '''
     Protocol for a generic repository handling CRUD operations for entities of type T.
     '''
-    def list(self) -> list[T]:
+    def get_all(self) -> list[T]:
         """
         List all records.
         :return: A list of T instances."""
@@ -28,6 +28,15 @@ class ProtocolRepository(Protocol[T]):
 
         :param entity: The record to create.
         :return: The ID of the created record."""
+        pass
+
+    def create_batch(self, entities: list[T]) -> list[int]:
+        """
+        Create multiple records in batch.
+
+        :param entities: The list of records to create.
+        :return: The list of IDs of the created records.
+        """
         pass
 
     def update(self, entity: T) -> int:

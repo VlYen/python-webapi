@@ -12,7 +12,7 @@ class SqlLiteSchoolClassRepository:
       self.connection = connection
 
    #--------------------------------------------------------------------
-   def list(self) -> list[SchoolClassModel]:
+   def get_all(self) -> list[SchoolClassModel]:
       cursor = None
       try:
          query = "SELECT * FROM SchoolClasses"

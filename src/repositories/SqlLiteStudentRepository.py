@@ -5,14 +5,14 @@ logger = logging.getLogger(__name__)
 
 class SqlLiteStudentRepository:
    def __init__(self, connection):
-      logger.info("Initializing SqlLiteProductRepository with provided connection.")
+      logger.info("Initializing SqlLiteStudentRepository with provided connection.")
       if connection is None:
          logger.error("Connection cannot be None.")
          raise ValueError("Connection cannot be None.")
       self.connection = connection
 
    #--------------------------------------------------------------------
-   def list_students(self) -> list[StudentModel]:
+   def get_all(self) -> list[StudentModel]:
       try:
          cursor = self.connection.cursor()
          query = "SELECT * FROM Students"
@@ -26,7 +26,7 @@ class SqlLiteStudentRepository:
          cursor.close()
 
    #--------------------------------------------------------------------
-   def get_student_by_id(self, student_id) -> StudentModel | None:
+   def get_by_id(self, student_id) -> StudentModel | None:
       try:
          cursor = self.connection.cursor()
 
@@ -66,7 +66,6 @@ class SqlLiteStudentRepository:
          cursor.execute(query,
             (student.FirstName, student.LastName, student.SSN)
          )
-         row = cursor.fetchone()
          self.connection.commit()
          return cursor.lastrowid
       except Exception as e:
@@ -75,6 +74,39 @@ class SqlLiteStudentRepository:
       finally:
          if cursor:
                cursor.close()               
+
+   #--------------------------------------------------------------------
+   def create_batch(self, students: list[StudentModel]) -> list[int]:
+      """
+      Creates multiple students in batch and returns their IDs.
+
+      :param:
+         students (list[StudentModel]): The list of students to insert.
+
+      :return:
+         list[int]: The list of IDs of the newly created students.
+      """
+      try:
+         cursor = self.connection.cursor()
+         query = """
+            INSERT INTO Students 
+            (FirstName, LastName, SSN) 
+            VALUES (?, ?, ?)
+         """
+         ids = []
+         for student in students:
+            cursor.execute(query,
+               (student.FirstName, student.LastName, student.SSN)
+            )
+            ids.append(cursor.lastrowid)
+         self.connection.commit()
+         return ids
+      except Exception as e:
+         logger.error("Error occurred while creating students in batch: %s", e)
+         raise e
+      finally:
+         if cursor:
+               cursor.close()
 
    #--------------------------------------------------------------------
    def update(self, student: StudentModel) -> int:

@@ -9,7 +9,7 @@ class SchoolClassService:
       self.repo = factory.get_repository(SchoolClassModel)
 
    def list_classes(self) -> list[SchoolClassModel]:
-      return self.repo.list()
+      return self.repo.get_all()
 
    def get_class(self, class_id: int) -> SchoolClassModel | None:
       """Fetch a class by its ID."""
