@@ -82,6 +82,40 @@ class SqlLiteSchoolClassRepository:
                cursor.close()               
 
    #--------------------------------------------------------------------
+   def create_batch(self, school_classes: list[SchoolClassModel]) -> list[int]:
+      """
+      Creates multiple classes in a batch and returns their IDs.
+
+      :param school_classes:
+         (list[SchoolClassModel]): The list of class data to insert.
+
+      :return:
+         list[int]: The IDs of the newly created classes.
+      """
+      try:
+         cursor = self.connection.cursor()
+         query = """
+            INSERT INTO SchoolClasses 
+            (ClassName, Description, Instructor, StartDate, EndDate, Capacity, IsActive) 
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+         """
+         ids = []
+         for school_class in school_classes:
+            cursor.execute(query,
+               (school_class.ClassName, school_class.Description, school_class.Instructor, 
+                  school_class.StartDate, school_class.EndDate, 
+                  school_class.Capacity, school_class.IsActive)
+            )
+            ids.append(cursor.lastrowid)
+         self.connection.commit()
+         return ids
+      except Exception as e:
+         logger.error("Error occurred while creating classes in batch: %s", e)
+         raise e
+      finally:
+         if cursor:
+               cursor.close()
+   #--------------------------------------------------------------------
    def update(self, school_class: SchoolClassModel) -> int:
       """
       Updates an existing class.

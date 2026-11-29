@@ -19,6 +19,10 @@ class SchoolClassService:
       """Create a new class."""
       return self.repo.create(school_class)
 
+   def create_batch(self, school_classes: list[SchoolClassModel]) -> list[int]:
+      """Create multiple classes in a batch."""
+      return self.repo.create_batch(school_classes)
+
    def update(self, school_class: SchoolClassModel) -> int:
       """Update an existing class."""
       return self.repo.update(school_class)
