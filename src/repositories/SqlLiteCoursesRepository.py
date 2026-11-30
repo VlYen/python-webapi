@@ -29,12 +29,12 @@ class SqlLiteCoursesRepository:
             cursor.close()
 
    #--------------------------------------------------------------------
-   def get_by_id(self, class_id) -> CourseModel | None:
+   def get_by_id(self, course_id) -> CourseModel | None:
       try:
          cursor = self.connection.cursor()
 
          query = "SELECT * FROM Courses WHERE Id = ?"
-         cursor.execute(query, (class_id,))  # Adjust the query as needed
+         cursor.execute(query, (course_id,))  # Adjust the query as needed
          row = cursor.fetchone()
          if row:
             # The ** is Python's dictionary unpacking operator.
@@ -42,22 +42,22 @@ class SqlLiteCoursesRepository:
          else:
             return None
       except Exception as e:
-         logger.error("Error occurred while getting class by ID: %s", e)
+         logger.error("Error occurred while getting course by ID: %s", e)
          raise e
       finally:
          if cursor:
                cursor.close()
 
    #--------------------------------------------------------------------
-   def create(self, school_class: CourseModel) -> int:
+   def create(self, course: CourseModel) -> int:
       """
-      Creates a new class and returns the new class's ID.
+      Creates a new course and returns the new course's ID.
 
-      :param school_class:
-         (CourseModel): The class data to insert.
+      :param course:
+         (CourseModel): The course data to insert.
 
       :return:
-         int: The ID of the newly created class.
+         int: The ID of the newly created course.
       """
       try:
          cursor = self.connection.cursor()
@@ -67,30 +67,32 @@ class SqlLiteCoursesRepository:
             VALUES (?, ?, ?, ?, ?, ?, ?)
          """
          cursor.execute(query,
-            (school_class.CourseName, school_class.Description, school_class.Instructor, 
-               school_class.StartDate, school_class.EndDate, 
-               school_class.Capacity, school_class.IsActive)
+            (course.CourseName, course.Description, course.Instructor, 
+               course.StartDate, course.EndDate, 
+               course.Capacity, course.IsActive)
          )
-         row = cursor.fetchone()
          self.connection.commit()
          return cursor.lastrowid
       except Exception as e:
-         logger.error("Error occurred while creating class: %s", e)
+         logger.error("Error occurred while creating course: %s", e)
          raise e
       finally:
          if cursor:
                cursor.close()               
 
    #--------------------------------------------------------------------
-   def create_batch(self, school_classes: list[CourseModel]) -> list[int]:
+   def create_batch(self, courses: list[CourseModel]) -> list[int]:
       """
-      Creates multiple classes in a batch and returns their IDs.
+      Creates multiple courses in a batch and returns their IDs.
 
-      :param school_classes:
-         (list[CourseModel]): The list of class data to insert.
+      :param courses:
+         (list[CourseModel]): The list of course data to insert.
 
       :return:
-         list[int]: The IDs of the newly created classes.
+         list[int]: The IDs of the newly created courses.
+
+      :param courses:
+         (list[CourseModel]): The list of courses to create.
       """
       try:
          cursor = self.connection.cursor()
@@ -100,28 +102,28 @@ class SqlLiteCoursesRepository:
             VALUES (?, ?, ?, ?, ?, ?, ?)
          """
          ids = []
-         for school_class in school_classes:
+         for course in courses:
             cursor.execute(query,
-               (school_class.CourseName, school_class.Description, school_class.Instructor, 
-                  school_class.StartDate, school_class.EndDate, 
-                  school_class.Capacity, school_class.IsActive)
+               (course.CourseName, course.Description, course.Instructor, 
+                  course.StartDate, course.EndDate, 
+                  course.Capacity, course.IsActive)
             )
             ids.append(cursor.lastrowid)
          self.connection.commit()
          return ids
       except Exception as e:
-         logger.error("Error occurred while creating classes in batch: %s", e)
+         logger.error("Error occurred while creating courses in batch: %s", e)
          raise e
       finally:
          if cursor:
                cursor.close()
    #--------------------------------------------------------------------
-   def update(self, school_class: CourseModel) -> int:
+   def update(self, course: CourseModel) -> int:
       """
-      Updates an existing class.
+      Updates an existing course.
 
-      :param school_class:
-         (CourseModel): The class data to update.
+      :param course:
+         (CourseModel): The course data to update.
 
       :return:
          int: The number of rows updated.
@@ -135,12 +137,12 @@ class SqlLiteCoursesRepository:
          """ 
          cursor.execute(
                query,
-               (school_class.CourseName, school_class.Description, school_class.Instructor, school_class.StartDate, school_class.EndDate, school_class.Capacity, school_class.IsActive, school_class.Id)
+               (course.CourseName, course.Description, course.Instructor, course.StartDate, course.EndDate, course.Capacity, course.IsActive, course.Id)
          )
          self.connection.commit()
          return cursor.rowcount  # Returns the number of rows updated
       except Exception as e:
-         logger.error("Error occurred while updating class: %s", e)
+         logger.error("Error occurred while updating course: %s", e)
          raise e
       finally:
          if cursor:
@@ -149,10 +151,10 @@ class SqlLiteCoursesRepository:
    #--------------------------------------------------------------------
    def delete(self, id: int) -> int:
       """
-      Deletes a class by its ID.
+      Deletes a course by its ID.
 
       :param id:
-         id (int): The ID of the class to delete.
+         id (int): The ID of the course to delete.
 
       :return:
          int: The number of rows deleted.
@@ -163,10 +165,10 @@ class SqlLiteCoursesRepository:
          query = "DELETE FROM Courses WHERE Id = ?"
          cursor.execute(query, (id,))
          self.connection.commit()
-         logger.info(f"Deleted class with ID {id}, rows affected: {cursor.rowcount}")
+         logger.info(f"Deleted course with ID {id}, rows affected: {cursor.rowcount}")
          return cursor.rowcount  # Returns the number of rows deleted
       except Exception as e:
-         logger.error("Error occurred while deleting class: %s", e)
+         logger.error("Error occurred while deleting course: %s", e)
          raise e
       finally:
          if cursor:

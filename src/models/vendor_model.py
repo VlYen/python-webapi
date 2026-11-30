@@ -16,7 +16,7 @@ class VendorModel(BaseModel):
     )
     VendorPhone: str = Field(
         ...,
-        max_length=10,
+        max_length=20,
         validation_alias=AliasChoices("VendorPhone", "vendorPhone"),
         serialization_alias="vendorPhone",
     )

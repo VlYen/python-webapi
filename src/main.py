@@ -7,7 +7,8 @@ from common.screen_utils import clear_console
 from routers import (
     health_controller, 
     student_controller,
-    courses_controller
+    courses_controller,
+    vendors_controller
 )
 
 from app_logging.logging_config import setup_logging
@@ -52,6 +53,7 @@ async def favicon():
 app.include_router(health_controller.router, prefix="/health", tags=["health"])
 app.include_router(student_controller.router, prefix="/students", tags=["students"])
 app.include_router(courses_controller.router, prefix="/courses", tags=["courses"])
+app.include_router(vendors_controller.router, prefix="/vendors", tags=["vendors"])
 
 clear_console()
 

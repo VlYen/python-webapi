@@ -1,0 +1,38 @@
+[
+    {
+        "VendorID": 1,
+        "VendorName": "Office Supply Solutions",
+        "VendorPhone": "214-555-0101",
+        "Email": "sales@officesupply.example.com"
+    },
+    {
+        "VendorID": 2,
+        "VendorName": "Global Technology Services",
+        "VendorPhone": "214-555-0102",
+        "Email": "support@globaltech.example.com"
+    },
+    {
+        "VendorID": 3,
+        "VendorName": "Premier Industrial Products",
+        "VendorPhone": "972-555-0103",
+        "Email": "sales@premierindustrial.example.com"
+    },
+    {
+        "VendorID": 4,
+        "VendorName": "North Texas Distribution",
+        "VendorPhone": "972-555-0104",
+        "Email": "orders@ntdistribution.example.com"
+    },
+    {
+        "VendorID": 5,
+        "VendorName": "Reliable Equipment Services",
+        "VendorPhone": "469-555-0105",
+        "Email": "service@reliableequipment.example.com"
+    },
+    {
+        "VendorID": 6,
+        "VendorName": "Metro Business Solutions",
+        "VendorPhone": "469-555-0106",
+        "Email": "info@metrobusiness.example.com"
+    }
+]
