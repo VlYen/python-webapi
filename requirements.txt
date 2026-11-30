@@ -5,7 +5,7 @@ python-dotenv==1.2.4
 
 # Web framework
 fastapi==0.165.0
-uvicorn==0.54.0
+uvicorn==0.55.0
 
 # Database connectivity
 sqlalchemy==2.1.9 # For database interactions

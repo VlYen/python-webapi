@@ -21,7 +21,7 @@
         "Id": 4,
         "FirstName": "Emily",
         "LastName": "Davis",
-        "SSN": null
+        "SSN": "555-56-7890"
     },
     {
         "Id": 5,
