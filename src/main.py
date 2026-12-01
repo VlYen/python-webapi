@@ -8,7 +8,8 @@ from routers import (
     health_controller, 
     student_controller,
     courses_controller,
-    vendors_controller
+    vendors_controller,
+    reset_controller
 )
 
 from app_logging.logging_config import setup_logging
@@ -54,6 +55,7 @@ app.include_router(health_controller.router, prefix="/health", tags=["health"])
 app.include_router(student_controller.router, prefix="/students", tags=["students"])
 app.include_router(courses_controller.router, prefix="/courses", tags=["courses"])
 app.include_router(vendors_controller.router, prefix="/vendors", tags=["vendors"])
+app.include_router(reset_controller.router, prefix="/reset", tags=["reset"])
 
 clear_console()
 
